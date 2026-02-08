@@ -1,0 +1,9 @@
+streamlit==1.53.1
+requests
+pyyaml
+beautifulsoup4
+pycountry
+pandas
+matplotlib
+openpyxl
+streamlit-autorefresh

@@ -1,0 +1,212 @@
+rate_limit_seconds: 0.6
+
+include_keywords: []
+include_mode: any
+
+exclude_keywords:
+  - intern
+  - internship
+  - student
+
+ui_defaults:
+  auto_refresh_minutes: 20
+  auto_fetch_minutes: 20
+  auto_relax_min_results: 0
+
+  usa_only: true
+  usa_mode: "Max results"
+
+  remote_only: false
+  include_hybrid: false
+  posted_within_days: 14
+
+  sort_mode: "score_desc"
+  status_default: ["new", "saved", "seen"]
+  hide_duplicates: true
+  tier_filter: "All"
+
+dashboard:
+  trend_days: 14
+
+scoring:
+  weights:
+    freshness: 0.40
+    role: 0.30
+    domain: 0.20
+    remote: 0.10
+
+  role_terms:
+    TAM:
+      - technical account manager
+      - tam
+      - technical account
+      - customer success engineer
+      - customer engineer
+    Solutions Architect:
+      - solutions architect
+      - solution architect
+      - solution engineer
+      - sales engineer
+      - systems engineer
+    System Engineer:
+      - system engineer
+      - systems engineer
+      - platform engineer
+      - naas platform
+      - infrastructure engineer
+    Customer Success Manager:
+      - customer success manager
+      - csm
+      - customer success
+    Network Engineer:
+      - network engineer
+      - network architect
+      - connectivity
+      - interconnect
+      - bgp
+      - mpls
+      - sd-wan
+    Security:
+      - security engineer
+      - security architect
+      - zero trust
+      - ztna
+      - sase
+      - iam
+      - pam
+      - ddos
+      - waf
+    Program/Project:
+      - technical program manager
+      - tpm
+      - program manager
+      - project manager
+      - project lead
+    Product:
+      - product manager
+      - product owner
+    Billing:
+      - billing engineer
+      - billing
+      - charging
+      - ocs
+      - bss
+      - oss
+
+  domain_terms:
+    NaaS:
+      - naas
+      - network as a service
+      - interconnect
+      - cloud connectivity
+      - on-ramp
+      - direct connect
+      - expressroute
+      - megaport
+    Cybersecurity:
+      - zero trust
+      - ztna
+      - sase
+      - sse
+      - iam
+      - pam
+      - mfa
+      - identity
+      - ddos
+      - waf
+      - xdr
+      - siem
+      - soc
+    Cloud/Platform:
+      - kubernetes
+      - openshift
+      - containers
+      - docker
+      - aws
+      - azure
+      - gcp
+      - terraform
+      - ansible
+    Datacenter/HPC:
+      - gpu
+      - hpc
+      - infiniband
+      - cuda
+      - dpdk
+      - vxlan
+      - evpn
+
+sources:
+  # Tier 1 - stable public ATS APIs
+  - type: greenhouse
+    tier: "1"
+    name: Cloudflare
+    company: Cloudflare
+    board_token: cloudflare
+
+  - type: greenhouse
+    tier: "1"
+    name: Okta
+    company: Okta
+    board_token: okta
+
+  - type: greenhouse
+    tier: "1"
+    name: Zscaler
+    company: Zscaler
+    board_token: zscaler
+
+  # Tier 2 - still automated, but HTML-based
+  - type: jazzhr
+    tier: "2"
+    name: ACRE Security
+    company: ACRE Security
+    url: "https://acresecurity.applytojob.com/apply"
+
+  # Tier 2 - API based
+  - type: smartrecruiters
+    tier: "2"
+    name: Cisco
+    company: Cisco
+    company_identifier: cisco
+
+  # Manual sources - closed ATS, Workday, heavy JS, or LinkedIn
+  - type: manual
+    tier: "manual"
+    name: HarborIT
+    url: "https://harborit.com/job-openings/"
+
+  - type: manual
+    tier: "manual"
+    name: NVIDIA
+    url: "https://www.linkedin.com/company/nvidia/jobs/"
+
+  - type: manual
+    tier: "manual"
+    name: IBM
+    url: "https://www.linkedin.com/company/ibm/jobs/"
+
+  - type: manual
+    tier: "manual"
+    name: Megaport
+    url: "https://www.linkedin.com/company/megaport/jobs/"
+
+  - type: manual
+    tier: "manual"
+    name: InsidePacket
+    url: "https://www.insidepacket.com/careers"
+
+  - type: manual
+    tier: "manual"
+    name: CyberArk
+    url: "https://www.cyberark.com/careers/"
+
+  - type: manual
+    tier: "manual"
+    name: Check Point
+    url: "https://careers.checkpoint.com/"
+
+  - type: manual
+    tier: "manual"
+    name: Varonis
+    url: "https://www.varonis.com/careers"
